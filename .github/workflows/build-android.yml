@@ -27,10 +27,16 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Generate Android project
         working-directory: apps/mobile
-        run: npx expo prebuild --platform android --no-install --non-interactive
+        run: npx expo prebuild --platform android --no-install
+        env:
+          CI: '1'
       - name: Build release APK
         working-directory: apps/mobile/android
-        run: ./gradlew --no-daemon assembleRelease
+        run: |
+          node --print "require.resolve('react-native/package.json')"
+          ./gradlew --no-daemon assembleRelease
+        env:
+          NODE_PATH: ${{ github.workspace }}/node_modules:${{ github.workspace }}/apps/mobile/node_modules
       - name: Name APK
         run: cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk studywell-offline.apk
       - name: Publish APK release
