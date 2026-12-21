@@ -21,6 +21,10 @@ For the mobile app, run `npm run dev:mobile` and follow Expo's instructions to o
 
 Build the website with `npm run build:web`.
 
+## Build the Android APK
+
+In GitHub, go to **Actions → Build offline Android APK → Run workflow**. The workflow generates the Android project, builds a release APK, and attaches it to the `android-v1.0.0` GitHub release.
+
 ## Current scope
 
-The starter includes original sample content for Mathematics, English, and Biology; lesson reading, multiple-choice practice with answer explanations, and personal notes. Website notes and lesson completion are stored in that browser. Mobile notes currently live in app memory. These are starter experiences, not account-backed cross-device sync; a backend and sign-in will be needed to make user notes, progress, and test results sync between devices. Replace or extend the sample content with material you have the right to use.
+The apps bundle original sample content for Mathematics, English, and Biology, so lessons and practice questions are available without a network connection. The mobile app includes lesson reading, multiple-choice practice with answer explanations, and personal notes. Website notes and lesson completion are stored in that browser. Mobile notes currently live in app memory. These are starter experiences, not account-backed cross-device sync; a backend and sign-in will be needed to sync notes, progress, and test results. Replace or extend the sample content with material you have the right to use.

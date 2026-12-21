@@ -8,6 +8,10 @@
     "splash": {
       "backgroundColor": "#f6f7f2"
     },
-    "assetBundlePatterns": ["**/*"]
+    "assetBundlePatterns": ["**/*"],
+    "android": {
+      "package": "com.pstabasiodiong.studywell",
+      "versionCode": 1
+    }
   }
 }

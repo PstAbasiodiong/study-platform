@@ -1,0 +1,43 @@
+name: Build offline Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Generate Android project
+        working-directory: apps/mobile
+        run: npx expo prebuild --platform android --no-install --non-interactive
+      - name: Build release APK
+        working-directory: apps/mobile/android
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Name APK
+        run: cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk studywell-offline.apk
+      - name: Publish APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create android-v1.0.0 studywell-offline.apk
+          --repo "$GITHUB_REPOSITORY"
+          --title "Studywell Offline Android v1.0.0"
+          --notes "Offline Android app with bundled lessons and practice questions."
